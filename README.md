@@ -1,47 +1,27 @@
-# Pocket Money / Allowance Ledger
+# Library Late Fine Calculator
 Roll: 2601100CSE0087
+Language: C
 
-Track allowance additions (CREDIT) and spending (DEBIT) with remarks
-in parallel arrays and maintain a running balance.
+Track borrowed book titles, days kept, and allowed days.
+Compute fine at Rs. 2.0 per overdue day.
 
-Features:
-- Opening balance input
-- Add CREDIT / DEBIT transactions with remark
-- Running balance after each transaction
-- Full transaction history
-- Total credits vs total debits summary
-- Validation: rejects non-positive amounts, blocks debit exceeding balance
+Features (in C):
+- Record borrowed book with allowed days and actual days kept
+- Overdue days = daysKept - allowedDays (0 if not overdue)
+- Fine = overdue days * 2.0
+- Display all records
+- Display overdue books only
+- Total fine across all books
+- Validation: rejects negative day values or allowedDays <= 0
 
-How to run:
-gcc main.c -o ledger
-./ledger
+How to run (C):
+gcc main.c -o library
+./library
 
 Sample Input / Output:
-Enter opening balance: 1000
+Enter book title: C Programming
+Enter allowed days: 14
+Enter actual days kept: 20
+Recorded! Overdue: 6 days, Fine: Rs. 12.00
 
---- MENU ---
-1. Add CREDIT (money added)
-2. Add DEBIT (money spent)
-3. Show Full History
-4. Show Summary
-0. Exit
-Enter choice: 1
-Enter amount: 500
-Enter remark: Pocket Money
-Recorded! Current Balance: Rs. 1500.00
-
-Enter choice: 2
-Enter amount: 200
-Enter remark: Tiffin
-Recorded! Current Balance: Rs. 1300.00
-
-Enter choice: 3
-No.  Type    Amount    Remark        Balance
-1    CREDIT  500.00    Pocket Money  1500.00
-2    DEBIT   200.00    Tiffin        1300.00
-Current Balance: Rs. 1300.00
-
-Enter choice: 4
-Total Credits: Rs. 500.00
-Total Debits : Rs. 200.00
-Current Balance: Rs. 1300.00
+Total Fine across all books: Rs. 12.00
